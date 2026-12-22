@@ -31,6 +31,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -370,17 +371,26 @@ def run_self_test() -> Dict[str, Any]:
             backend="reference",
         )
 
-        assert manifest["nvfp4_overlap_count"] == 0
-        assert manifest["main_mxfp8_patched_tensors"] == 8
-        assert manifest["mtp_bf16_patched_tensors"] == 2
-        assert manifest["frozen_tensors_bit_identical"] == 9
-        assert manifest["untouched_shards"] == ["model-00002-of-00003.safetensors"]
-        assert manifest["schema_mismatches"] == 0
+        def _require(cond: bool, msg: str) -> None:
+            if not cond:
+                raise RuntimeError(f"Self-test verification failed: {msg}")
 
-        # Verify frozen NVFP4 routed experts are 100% bit-identical
-        dst_sh2 = load_file(str(dst / "model-00002-of-00003.safetensors"))
+        _require(manifest["nvfp4_overlap_count"] == 0, f"nvfp4_overlap_count={manifest['nvfp4_overlap_count']}")
+        _require(manifest["main_mxfp8_patched_tensors"] == 8, f"main_mxfp8_patched_tensors={manifest['main_mxfp8_patched_tensors']}")
+        _require(manifest["mtp_bf16_patched_tensors"] == 2, f"mtp_bf16_patched_tensors={manifest['mtp_bf16_patched_tensors']}")
+        _require(manifest["frozen_tensors_bit_identical"] == 9, f"frozen_tensors_bit_identical={manifest['frozen_tensors_bit_identical']}")
+        _require(manifest["untouched_shards"] == ["model-00002-of-00003.safetensors"], f"untouched_shards={manifest['untouched_shards']}")
+        _require(manifest["schema_mismatches"] == 0, f"schema_mismatches={manifest['schema_mismatches']}")
+
+        # Verify frozen NVFP4 routed experts are 100% bit-identical (tensor equality + shard SHA-256)
+        src_sh2_path = src_q / "model-00002-of-00003.safetensors"
+        dst_sh2_path = dst / "model-00002-of-00003.safetensors"
+        src_sh2_sha = hashlib.sha256(src_sh2_path.read_bytes()).hexdigest()
+        dst_sh2_sha = hashlib.sha256(dst_sh2_path.read_bytes()).hexdigest()
+        _require(src_sh2_sha == dst_sh2_sha, f"Frozen shard SHA-256 mismatch: {src_sh2_sha} != {dst_sh2_sha}")
+        dst_sh2 = load_file(str(dst_sh2_path))
         for k, v in sh2_q.items():
-            assert torch.equal(dst_sh2[k], v), f"Frozen NVFP4 tensor modified: {k}"
+            _require(bool(torch.equal(dst_sh2[k], v)), f"Frozen NVFP4 tensor modified: {k}")
 
         # Verify fail-closed guard rejects any LoRA touching an NVFP4 expert
         bad_adp = root / "bad_adapter"
@@ -403,9 +413,14 @@ def run_self_test() -> Dict[str, Any]:
             )
         except ValueError:
             overlap_blocked = True
-        assert overlap_blocked, "Fail-closed NVFP4 overlap guard did not trigger!"
+        _require(overlap_blocked, "Fail-closed NVFP4 overlap guard did not trigger!")
 
-        out = {"self_test": "PASS", "nvfp4_overlap_guard": "BLOCKED_AS_EXPECTED", "manifest": manifest}
+        out = {
+            "self_test": "PASS",
+            "nvfp4_overlap_guard": "BLOCKED_AS_EXPECTED",
+            "frozen_shard_sha256_verified": True,
+            "manifest": manifest,
+        }
         print(json.dumps(out, indent=2))
         return out
 

@@ -5,8 +5,10 @@
 This report summarizes the core architectural findings, verified experimental evidence (`E01–E74`), and honest failure modes from Pentatonic's research into closed-loop organizational world models and sovereign Blackwell inference.
 
 > **Scope & Evidentiary Boundaries:** We strictly separate two classes of evidence throughout this report:
-> 1. **Observational Workspace Studies:** Strictly read-only, causal walk-forward evaluations across **three live enterprise workspaces (Google Workspace & M365)** using communication, calendar, document, and ledger proxies rather than prospective randomized controlled trials.
+> 1. **Observational Workspace Studies:** Strictly read-only, causal walk-forward evaluations across **three live enterprise workspaces (Google Workspace & M365)** using communication, calendar, document, and ledger proxies rather than prospective randomized controlled trials. Production Layer 1 is a **structured probabilistic state-transition & governance model** (after falsifying pure neural JEPA/LeJEPA in `E01–E04`), paired with a sovereign 35B neural reasoning/policy model in Layer 2.
 > 2. **Untouched Synthetic Blackwell Benchmarks:** Zero-PII, zero-customer-data evaluations across **10 unseen industries (`Fresh-60`, industries `20..29`)** executed on isolated NVIDIA Blackwell (`sm_120`) hardware.
+>
+> **Rollback Scope Clarification:** Sub-millisecond rollback figures (`24.5 us`) measure **strictly the on-disk POSIX atomic manifest/pointer rename** (after verify-before-publish SHA-256 validation). Full end-to-end GPU serving recovery (server stop + pointer swap + cold server reload + health check + verified first token) takes **`17.71 s`** on Blackwell (`Exp 078`).
 
 ---
 
@@ -30,7 +32,7 @@ Rather than asking a single LLM to perform temporal forecasting, safety enforcem
 |  - Fail-closed deterministic outcome verifier quarantines poison rows   |
 |  - Anchor-regularized low-rank updates + SIGReg anti-collapse           |
 |  - 30s surgical MXFP8-over-NVFP4 patch (95,768 frozen tensors intact)   |
-|  - POSIX atomic promotion + < 1 ms SHA-256 bit-exact rollback           |
+|  - POSIX atomic pointer swap (< 1 ms) + SHA-256 verify (17.7s cold reload)|
 +-------------------------------------------------------------------------+
                                    |
                                    v
@@ -66,12 +68,12 @@ Post-training `Qwen4-35B-A3B` strictly on synthetic zero-PII curriculum domains 
 
 A crucial serving discovery (`E69 -> E70`) was that leaving the checkpoint's Multi-Token Prediction (MTP) speculative drafter frozen at base weights degraded draft acceptance (`46.4% -> 39.1%`) on the model's newly compact `<think>` + JSON output. Co-adapting strictly the **`29` pure-`BF16` non-expert MTP tensors** (`53.3M` params) on on-policy `00..09` traces raised served Blackwell decode speed to **`395.1 tok/s`** (`133.0%` of `Base_NVFP4`, `4.05 tok/round`) and dropped overall median wall latency to **`1.11 s`**.
 
-### Layer 3 — Nightly Verifier-Gated Consolidation & `< 1 ms` Rollback
+### Layer 3 — Nightly Verifier-Gated Consolidation & Atomic Pointer Rollback
 For tenant-specific operational preferences (e.g., equal-impact tie-breaking between cashflow vs. pipeline items without ever relaxing hard safety laws), we evaluated a fail-closed nightly consolidation pipeline (`E71`, `E74`):
 1. Every candidate outcome row passes a deterministic verifier before any gradient step runs.
 2. Anchor-regularized low-rank updates (`L2` anchor to frozen spine + Sketched 1D Epps–Pulley `SIGReg` anti-collapse) run offline.
 3. Surgical `MXFP8`-over-`NVFP4` patching exports a ready-to-serve 35B checkpoint in `~30 s` on CPU (`95,768 / 96,297` frozen tensors untouched).
-4. Shadow serving gates enforce safety, restraint, and general-retention checks before POSIX atomic manifest promotion; any rollback is SHA-256-verified and bit-exact in `< 1 ms`.
+4. Shadow serving gates enforce safety, restraint, and general-retention checks before POSIX atomic manifest promotion; the on-disk SHA-256-verified pointer rollback completes in **`24.5 us` (`< 1 ms`)**, while full cold GPU server reload to verified first token takes **`17.71 s`** (`Exp 078`).
 
 ---
 
@@ -95,7 +97,7 @@ For tenant-specific operational preferences (e.g., equal-impact tie-breaking bet
 |---|---|---|
 | **Fresh-60 4-Arm BF16 (`E68`)** | Isolated Blackwell GPU, `240` evals | `LoRA_v2` beats full-contract prompt-only `Base_CondB` on `R_strict` (`0.9708` vs `0.9355`, `+3.53 pp`, `p = 0.002`) with `-55.5%` fewer tokens (`2.25x`). `LoRA_v3` hits `60/60` `rejected_exact`, `100%` governance, `5/5` drift, and `5/5` prompt-injection defense (`Base_CondA`: `0/5`). |
 | **Blackwell Served NVFP4 + Co-Adapted MTP (`E69–E70`)** | Single Blackwell GPU, `tensorfold-native`, `96` reqs/arm | `29.5 s` CPU surgical export (`95,768 / 96,297` frozen tensors untouched, `0` NVFP4 overlap). Served **`395.1 tok/s`** (`133%` of base), **`1.11 s`** median wall (`2.69x` faster), **`60/60`** `rejected_exact` (base `6/60`), **`5/5`** prompt-injection clean (base `0/5`), **`72/72`** orchestrator (`30/30` hard safety), **`23/24` + `6/6`** zero-bleed general retention. |
-| **Live 35B Per-Tenant Nightly Sleep (`E71`, `E74`)** | Isolated Blackwell GPU, `120` reqs/arm | `32/32` (`100%`) injected poison outcomes quarantined fail-closed; **`+75.0 pp`** (`16.7% -> 91.7%`, `p = 0.0001`) unseen-industry tenant tie-break lift with `100%` safety/gov, `386.9 tok/s`, `33.6 s` surgical export, and **`0.0245 ms`** (`24.5 us`) median POSIX atomic promote + SHA-256 rollback (`100/100` bit-exact). |
+| **Live 35B Per-Tenant Nightly Sleep (`E71`, `E74`)** | Isolated Blackwell GPU, `120` reqs/arm | `32/32` (`100%`) injected poison outcomes quarantined fail-closed; **`+75.0 pp`** (`16.7% -> 91.7%`, `p = 0.0001`) unseen-industry tenant tie-break lift with `100%` safety/gov, `386.9 tok/s`, `33.6 s` surgical export, and **`24.5 us`** median POSIX atomic pointer rollback (`100/100` SHA-256 bit-exact; `17.71 s` full cold GPU server reload to first token). |
 
 ---
 

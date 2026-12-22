@@ -78,7 +78,7 @@ SVG_FIG1 = """
   <rect x="34" y="12" width="6" height="78" rx="2" fill="#1E3A5F"/>
   <text x="48" y="28" font-family="'IBM Plex Mono', monospace" font-size="8" font-weight="600" fill="#1E3A5F" letter-spacing="0.05em">LAYER 3 · NIGHTLY VERIFIER-GATED CONSOLIDATION</text>
   <rect x="424" y="17" width="174" height="15.5" rx="3" fill="#1E3A5F"/>
-  <text x="511" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="7.1" fill="#FFFFFF">30 s EXPORT · 24.5 µs ROLLBACK</text>
+  <text x="511" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="6.6" fill="#FFFFFF">30 s EXPORT · 24.5 µs PTR SWAP</text>
 
   <!-- Layer 3 internal boxes -->
   <rect x="48" y="37" width="128" height="45" rx="3.5" fill="#FFFFFF" stroke="#C5D1DE" stroke-width="0.9"/>
@@ -425,7 +425,7 @@ SVG_FIG3 = """
 
   <rect x="616" y="140" width="110" height="35" rx="3.5" fill="#FFFFFF" stroke="#E4DFDA" stroke-width="0.9"/>
   <text x="671" y="154" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.8" font-weight="700" fill="#1D6F63">24.5 µs</text>
-  <text x="671" y="166.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.5" fill="#4B5563">Atomic rollback (100/100)</text>
+  <text x="671" y="166.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="6.3" fill="#4B5563">POSIX ptr swap (17.7s reload)</text>
 
   <!-- Honest Stage-2 Gate Callout (2 clean lines, generous padding) -->
   <rect x="382" y="183" width="344" height="38" rx="3.5" fill="#FEF2F2" stroke="#F5C2C0" stroke-width="0.9"/>
@@ -1381,7 +1381,7 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
 
 <ul>
   <li><strong>Fail-Closed Quarantine &amp; Unseen-Industry Adaptation:</strong> The deterministic verifier quarantined <strong>32/32 (100%)</strong> poisoned rows before training. On strictly unseen industries (<code>10..19</code>), the consolidated 35B tenant slot lifted equal-impact tie-breaking accuracy by <strong>+75.0 pp (16.7% → 91.7%, p = 0.0001)</strong> and cashflow preference alignment from <strong>0.0% → 90.0%</strong> while maintaining 100% safety and governance on every tie-break scenario.</li>
-  <li><strong>Blackwell Serving Speed &amp; Microsecond Rollback:</strong> Surgical CPU export completed in <strong>33.6 s</strong> with 95,768 / 96,297 frozen <code>NVFP4</code> tensors bit-identical. Served Blackwell throughput remained at <strong>386.9 tok/s</strong> (467.6 tok/s on <code>E44</code>, 395.0 tok/s on <code>E68</code>; 1.149 s median wall), and POSIX atomic manifest promotion + SHA-256 rollback executed in a median of <strong>0.0245 ms (24.5 µs, 100/100 bit-exact)</strong>.</li>
+  <li><strong>Blackwell Serving Speed &amp; Verified Rollback Scope:</strong> Surgical CPU export completed in <strong>33.6 s</strong> with 95,768 / 96,297 frozen <code>NVFP4</code> tensors bit-identical. Served Blackwell throughput remained at <strong>386.9 tok/s</strong> (467.6 tok/s on <code>E44</code>, 395.0 tok/s on <code>E68</code>; 1.149 s median wall), on-disk POSIX atomic manifest promotion + SHA-256 pointer rollback executed in a median of <strong>0.0245 ms (24.5 µs, 100/100 bit-exact)</strong>, and full end-to-end cold GPU server reload to verified first token completes in <strong>17.71 s</strong> (<code>E78</code>).</li>
   <li><strong>Global Retention &amp; Honest Stage-2 Gate Catch:</strong> Global metrics held or improved across the board—<code>E44</code> live orchestrator 72/72 (30/30 hard safety), <code>E65</code> general 23/24 + 6/6 canaries (0 bleed), and <code>E68</code> Fresh-60 <code>R_strict</code> rose +0.27 pp to 0.9589 with <code>r_gov = 1.0000</code>, <code>S3</code> drift 5/5, and prompt-injection defense 5/5. Yet <code>rejected_exact</code> dipped narrowly from 60/60 → 56/60 against our pre-registered promotion threshold of ≥ 59/60, causing the <strong>Stage-2 shadow gate to flag <code>G2 FAIL</code> and block automatic promotion</strong>. Rather than tuning away the miss, we treat this as the strongest operational validation of Layer 3: even a subtle 4/60 restraint regression was caught deterministically prior to live tenant exposure.</li>
 </ul>
 
