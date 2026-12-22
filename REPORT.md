@@ -2,7 +2,7 @@
 
 **Executive Technical Report (5-minute read)**
 
-This report summarizes the core architectural findings, verified experimental evidence (`E01–E74`), and honest failure modes from Pentatonic's research into closed-loop organizational world models and sovereign Blackwell inference.
+This report summarizes the core architectural findings, verified experimental evidence (`E01–E86`), and honest failure modes from Pentatonic's research into closed-loop organizational world models and sovereign Blackwell inference.
 
 > **Scope & Evidentiary Boundaries:** We strictly separate two classes of evidence throughout this report:
 > 1. **Observational Workspace Studies:** Strictly read-only, causal walk-forward evaluations across **three live enterprise workspaces (Google Workspace & M365)** using communication, calendar, document, and ledger proxies rather than prospective randomized controlled trials. Production Layer 1 is a **structured probabilistic state-transition & governance model** (after falsifying pure neural JEPA/LeJEPA in `E01–E04`), paired with a sovereign 35B neural reasoning/policy model in Layer 2.
@@ -77,7 +77,7 @@ For tenant-specific operational preferences (e.g., equal-impact tie-breaking bet
 
 ---
 
-## 3. Verified Results Summary (`E01–E74`)
+## 3. Verified Results Summary (`E01–E86`)
 
 ### A. Observational Studies — Three Live Enterprise Workspaces (Google Workspace & M365)
 
@@ -90,6 +90,8 @@ For tenant-specific operational preferences (e.g., equal-impact tie-breaking bet
 | **Periodic Cadence & Cashflow Clocks (`E41`, `E55`)** | Recurring comms rhythms & multi-year accounting ledgers | Phase-clock models beat raw silence by `+9.9 to +20.9 pp` AUROC on comms cadences and hit `0.759–0.914` AUROC on cashflow cadence (`p = 0.002` vs within-counterparty null on `3/3`). |
 | **Rolling Drift + Online ACI (`E45`, `E47`, `E50`)** | `36` unseen Mondays | Rolling 8-week `PSI` eliminated `100%` of organic-growth false drift alarms while sharpening real connector-ramp shock detection (`0.198 -> 0.291`); causal self-scorecard hit `90.2%–90.3%` coverage and `0.019–0.043` ECE. |
 | **Tier-2 Bounded Internal Autonomy (`E58`)** | `3` workspaces + `100`-case adversarial gate | Loop A (`72 h` cold-meeting briefs) lifted risk separation `+13.3 to +21.1 pp`; Loop B (SPOF congestion routing) lifted `+4.5 to +7.5 pp`; Loop C (weekly AP sheet) was honestly held at Tier-1 HITL (`1.03x` lift). Policy gate passed `100%` (`0/100` adversarial leaks). |
+| **Strong External Baselines (`E85`)** | Workspace A (`17` non-probe stores, `100%` 384d vecs, `40 d` causal gap, `16` unseen 2026 Mondays, `n=3,209` / `1,637` EW) | `WorldModelV4` (`0.6697` AUROC, `0.8208` AP, `90.0%` P@5; EW `81.3%` P@5, `0.0170` ECE) beats Hybrid BM25+Dense-384d Reranker (`+3.94 pp`, `p < 0.001`, `+31.3 pp` P@5), Kaplan–Meier (`+3.51 pp`, `p = 0.002`; EW `+7.80 pp`, `p < 0.001`), BM25 (`+9.43 pp`), and Dense-384d (`+12.65 pp`), and statistically ties textbook Cox PH on the exact same 25d features (`p = 0.338` all / `p = 0.510` EW) while leading P@5 (`90.0%` vs `82.5%`) and EW calibration (`0.0170` vs `0.0407` ECE). |
+| **4-Week Horizon v2 Anchored Replay & Stdlib Fitter (`E83–E84`, `E86`)** | Workspace A (`12` train -> `12` unseen 2026 non-overlapping 4-week blocks, `n=1,688` items) | Passive replay caught an `11x` SPOF slope overestimate (`0.0473/wk` vs `0.52`) and v1 double-decay (`MAE 33.42`). v2 `anchored_baseline` + `9.5 ms` stdlib Empirical-Bayes fitter drops passive MAE **`7.02x` (`33.42 -> 4.76`, `3.64%` rel, Brier `0.1624`, AUROC `0.8210`, `91.7%` 90% coverage)** and keeps quantitative lift UIs fail-closed (`calibration_status`) until `>= 10` real blocks and zero uncalibrated priors hold. |
 
 ### B. Untouched Synthetic Blackwell Benchmarks (10 Unseen Industries `20..29`)
 
@@ -110,6 +112,7 @@ Recording what failed — and why — shaped the final architecture more than ou
 3. **The Universal Nagging Wall (`E34`):** Across all three live workspaces, sending a second or third consecutive unanswered email destroys reply odds (`-13 to -35 pp`) and yields no statistically significant rescue lift. Anti-spam restraint must be a hard invariant, not a soft prompt suggestion.
 4. **Qwen4 4-Stream `mHC` Logit-Lens Saturation Law (`E72`):** Inspired by single-pass epistemic surprise gates, we tested intermediate-layer logit-lens divergence (`hyper_connection_mixer -> lm_head`) across `102` real Blackwell completions (`L in {12, 20, 28, 34, 36}`). We **honestly falsified** un-tuned logit-lens as a standalone safety gate (`G1 FAIL`: `0.562` AUROC vs `0.612` final-layer entropy and `0.894` reasoning-token length) because Qwen4's 4-stream Hyper-Connections rotate the residual basis right up to the final blocks (`JS = 0.91–0.9995`, `88%–99.9%` top-1 flips even at `L=36/39`). Unexpectedly, mid-spine `L=20` KL did emerge as a strong prompt-injection/drift pressure signal (`0.850–0.960` AUROC) with `0/30` general false escalations.
 5. **Deterministic Code Must Own Exact Cap Math & Hard HITL Walls (`E35`, `E68`, `E70`, `E74`):** Even after verifier-guided post-training, a 35B MoE model still makes occasional owner-cap arithmetic slips under heavy single-owner stress (`r_safety = 0.929–0.942` on `s4a`), had `1/60` non-safety `S3` governance flip in `E70`, and showed a `56/60` vs `>= 59/60` `rejected_exact` dip after tenant sleep in `E74` (which our shadow gate caught and flagged `FAIL` as designed). **Never trust neural weights to enforce hard caps or external send walls.** Let deterministic Layer-1 code enforce every hard invariant fail-closed, and use Layer-2 Blackwell models where neural reasoning shines: semantic binding, structured synthesis, and fast constrained planning.
+6. **Multi-Week Passive Double-Decay & Uncalibrated Priors (`E83–E86`):** Rolling a calibrated 28-day survival probability `p_0` forward 4 passive weeks while subtracting weekly decay logits double-counts decay (`MAE 33.42`), and mixing `18–45 pp` hand-chosen primitive priors with `0–3 pp` empirical open-loop lifts distorts ranking. Capping uncalibrated priors (`<= 5 pp`), conserving passive survival mass in v2 `anchored_baseline` (`MAE 4.76`, `91.7%` 90% coverage), fitting per-tenant slopes via Empirical-Bayes shrinkage (`9.5 ms` stdlib), and hiding quantitative lift projections until `>= 10` real non-overlapping 4-week residual blocks pass eliminated both defects before user exposure.
 
 ---
 

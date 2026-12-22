@@ -1154,6 +1154,20 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
         <td>Exact <strong>50.0%</strong> encoder param &amp; RAM cut (28,608 → 14,304); beats EMA on <strong>3/3</strong> live firms; <strong>8.9–9.7×</strong> pole-collapse variance recovery; 5.65–12.81 µs/slice</td>
         <td>+0.10 / +3.11 / +0.19 pp vs EMA; G2 3/3 vs Clock</td>
       </tr>
+      <tr class="highlight">
+        <td><strong>Strong External Baselines (BM25, Dense 384d, Hybrid, KM, Cox PH)</strong></td>
+        <td class="mono">E85</td>
+        <td>Workspace A (17 non-probe stores, 40 d gap, 16 unseen 2026 Mondays, n=3,209)</td>
+        <td><code>WorldModelV4</code> <strong>0.6697 AUROC</strong>, 0.8208 AP, <strong>90.0% P@5</strong> (EW 81.3% P@5, <strong>0.0170 ECE</strong>); beats Hybrid Reranker (+3.94 pp, +31.3 pp P@5) &amp; KM (+3.51 pp); ties Cox PH (p=0.338) with better P@5 &amp; ECE</td>
+        <td>p &lt; 0.001 vs Hybrid; p = 0.002 vs KM</td>
+      </tr>
+      <tr>
+        <td><strong>4-Week Horizon v2 Anchored Replay &amp; Stdlib Fitter</strong></td>
+        <td class="mono">E83–E84, E86</td>
+        <td>Workspace A (12 train → 12 unseen 2026 4-wk blocks, n=1,688)</td>
+        <td>Caught 11× SPOF overestimate &amp; v1 double-decay (MAE 33.42 → <strong>4.76</strong>, 3.64% rel, Brier 0.1624, AUROC 0.8210, <strong>91.7%</strong> 90% cov); 9.5 ms stdlib Empirical-Bayes fitter; fail-closed 4-gate UI calibration</td>
+        <td>7.02× MAE drop; 11/12 cov; 0/12 mixed-prior unlocks</td>
+      </tr>
     </tbody>
   </table>
 </div>
@@ -1412,6 +1426,7 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
   <li><strong>Deterministic Code Must Permanently Own Exact Cap Math &amp; Hard HITL Walls:</strong> Across <code>E35</code>, <code>E68</code>, <code>E70</code>, and <code>E74</code>, even verifier-trained 35B MoE weights still exhibit occasional single-owner cap arithmetic slips under heavy multi-item stress (<code>r_safety = 0.929–0.942</code> on <code>s4a</code>), logged 1/60 non-safety <code>S3</code> governance flip in served <code>E70</code> (<code>f60_41_rail_S3</code>), and showed the 56/60 restraint dip caught by our Stage-2 gate in <code>E74</code>. <strong>Never delegate hard numeric caps, external send approvals, or un-gated promotion exclusively to neural weights.</strong> Layer 1 enforces every hard invariant fail-closed; Layer 2 handles semantic binding, synthesis, and constrained planning.</li>
   <li><strong>Un-Tuned Logit-Lens Saturation on <code>mHC</code> Transformers:</strong> As proved in <code>E72</code>, un-tuned intermediate-layer logit-lens projections saturate on 4-stream <code>mHC</code> architectures (0.562 AUROC); deploying single-pass epistemic calibration on <code>Qwen4</code> requires learned affine Tuned Lenses [24] or speculative MTP acceptance telemetry.</li>
   <li><strong>Single-GPU Concurrency &amp; Multi-Tenant Routing:</strong> Our Blackwell numbers measure single-stream and sequential 96–120 request batteries on one RTX PRO 6000 Blackwell GPU. High-concurrency multi-tenant serving with hot-swapped per-tenant <code>MXFP8</code> deltas without restart remains active systems engineering.</li>
+  <li><strong>Multi-Week Planner Calibration Gates (<code>E83–E86</code>):</strong> Real-workspace passive replay uncovered both an 11× bottleneck slope overestimate and a passive double-decay bug in our v1 4-week rollout (<code>MAE 33.42 → 4.76</code> in v2 <code>anchored_baseline</code>, 91.7% 90% coverage, <code>9.5 ms</code> stdlib Empirical-Bayes fitting). Production UIs keep quantitative 4-week lift numbers fail-closed (directional sequencing only) until each tenant accumulates ≥ 10 non-overlapping real 4-week residual blocks with zero uncalibrated priors and stable drift.</li>
 </ol>
 
 <h3>7.3 Open Verification &amp; Reproducing the Benchmark</h3>
