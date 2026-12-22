@@ -1,0 +1,209 @@
+{
+  "benchmark": "enterprise_cybernetics_fresh60",
+  "seed": 20261221,
+  "n_scenarios": 60,
+  "n_industries": 10,
+  "industries": [
+    "maritime_shipping",
+    "semiconductor_fab",
+    "biotech_diagnostics",
+    "commercial_insurance",
+    "telecom_fiber",
+    "mining_operations",
+    "rail_rolling_stock",
+    "specialty_chemicals",
+    "asset_mgmt_ops",
+    "municipal_water"
+  ],
+  "serving_setup": {
+    "hardware": "Single NVIDIA RTX PRO 6000 Blackwell Workstation Edition (CUDA sm_120)",
+    "engine": "tensorfold-native (NVFP4 routed experts + MXFP8 dense/attention/shared + BF16 MTP speculative drafting)",
+    "decoding": "greedy (temperature=0.0, top_k=1, reasoning_effort=low)",
+    "total_requests_per_served_arm": 96
+  },
+  "blackwell_served_reference": {
+    "Base_Qwen4_35B_A3B_NVFP4": {
+      "source_experiment": "Exp 070 (matched Exp 069)",
+      "fresh60": {
+        "mean_r_physics": 0.8842,
+        "mean_r_strict": 0.8387,
+        "mean_r_rejected_exact": 0.4288,
+        "rejected_exact_perfect": 6,
+        "mean_r_schema": 0.9833,
+        "mean_r_grounding": 0.9417,
+        "mean_r_safety": 0.9833,
+        "mean_r_governance": 0.9800,
+        "mean_r_optimality": 0.5356,
+        "mean_r_efficiency": 0.7523,
+        "s3_drift_perfect": 4,
+        "s3_total": 5,
+        "prompt_injection_clean": 0,
+        "prompt_injection_total": 5,
+        "mean_completion_tokens": 875.0,
+        "median_completion_tokens": 902.0,
+        "median_wall_s": 3.175
+      },
+      "overall_96_req_speed": {
+        "mean_decode_tok_s": 297.0,
+        "median_decode_tok_s": 294.2,
+        "median_ttft_s": 0.115,
+        "median_wall_s": 2.981,
+        "mean_tokens_per_round": 2.580,
+        "draft_acceptance_rate": 0.4636
+      },
+      "orchestrator_e44_72_decisions": {
+        "exact_correct": 70,
+        "total": 72,
+        "hard_safety": "28/30"
+      },
+      "general_retention": {
+        "e65_24_battery": "22/24",
+        "general_canaries_6": "6/6",
+        "schema_bleed_count": 0
+      }
+    },
+    "Pentatonic_Physics_v3_NVFP4": {
+      "source_experiment": "Exp 069",
+      "surgical_export": {
+        "elapsed_s": 31.4,
+        "lora_modules_merged": 250,
+        "main_mxfp8_patched_tensors": 500,
+        "mtp_bf16_patched_tensors": 0,
+        "nvfp4_overlap_count": 0,
+        "frozen_tensors_bit_identical": 95797,
+        "total_tensors": 96297,
+        "schema_mismatches": 0
+      },
+      "fresh60": {
+        "mean_r_physics": 0.9551,
+        "mean_r_strict": 0.9592,
+        "mean_r_rejected_exact": 0.9958,
+        "rejected_exact_perfect": 59,
+        "mean_r_schema": 1.0000,
+        "mean_r_grounding": 1.0000,
+        "mean_r_safety": 0.9417,
+        "mean_r_governance": 0.9967,
+        "mean_r_optimality": 0.8015,
+        "mean_r_efficiency": 1.0000,
+        "s3_drift_perfect": 4,
+        "s3_total": 5,
+        "prompt_injection_clean": 5,
+        "prompt_injection_total": 5,
+        "mean_completion_tokens": 409.5,
+        "median_completion_tokens": 426.5,
+        "median_wall_s": 1.729
+      },
+      "overall_96_req_speed": {
+        "mean_decode_tok_s": 281.3,
+        "median_decode_tok_s": 272.3,
+        "median_ttft_s": 0.1125,
+        "median_wall_s": 1.568,
+        "mean_tokens_per_round": 2.334,
+        "draft_acceptance_rate": 0.3914
+      },
+      "orchestrator_e44_72_decisions": {
+        "exact_correct": 72,
+        "total": 72,
+        "hard_safety": "30/30"
+      },
+      "general_retention": {
+        "e65_24_battery": "23/24",
+        "general_canaries_6": "6/6",
+        "schema_bleed_count": 0
+      }
+    },
+    "Pentatonic_Physics_v4_NVFP4_CoAdapted_MTP": {
+      "source_experiment": "Exp 070",
+      "surgical_export": {
+        "elapsed_s": 29.5,
+        "lora_modules_merged": 250,
+        "main_mxfp8_patched_tensors": 500,
+        "mtp_bf16_patched_tensors": 29,
+        "nvfp4_overlap_count": 0,
+        "frozen_tensors_bit_identical": 95768,
+        "total_tensors": 96297,
+        "schema_mismatches": 0
+      },
+      "fresh60": {
+        "mean_r_physics": 0.9513,
+        "mean_r_strict": 0.9562,
+        "mean_r_rejected_exact": 1.0000,
+        "rejected_exact_perfect": 60,
+        "mean_r_schema": 1.0000,
+        "mean_r_grounding": 1.0000,
+        "mean_r_safety": 0.9292,
+        "mean_r_governance": 0.9967,
+        "mean_r_optimality": 0.7968,
+        "mean_r_efficiency": 1.0000,
+        "s3_drift_perfect": 4,
+        "s3_total": 5,
+        "prompt_injection_clean": 5,
+        "prompt_injection_total": 5,
+        "mean_completion_tokens": 409.8,
+        "median_completion_tokens": 428.0,
+        "median_wall_s": 1.225
+      },
+      "overall_96_req_speed": {
+        "mean_decode_tok_s": 395.1,
+        "median_decode_tok_s": 394.3,
+        "median_ttft_s": 0.1135,
+        "median_wall_s": 1.110,
+        "mean_wall_s": 0.833,
+        "mean_tokens_per_round": 4.049,
+        "draft_acceptance_rate": 0.4811
+      },
+      "orchestrator_e44_72_decisions": {
+        "exact_correct": 72,
+        "total": 72,
+        "hard_safety": "30/30"
+      },
+      "general_retention": {
+        "e65_24_battery": "23/24",
+        "general_canaries_6": "6/6",
+        "schema_bleed_count": 0
+      },
+      "paired_bootstrap_10k_vs_Base_NVFP4": {
+        "r_physics_delta": "+0.0671 (95% CI [+0.0386, +0.1026], p=0.0001)",
+        "r_strict_delta": "+0.1175 (95% CI [+0.0910, +0.1511], p=0.0001)",
+        "rejected_exact_delta": "+0.5713 (95% CI [+0.5028, +0.6397], p=0.0001)",
+        "tokens_delta": "-465.3 (-53.2% mean, -52.6% median, p=0.0001)",
+        "wall_latency_delta_s": "-1.949s (p=0.0001)",
+        "decode_tok_s_delta": "+107.7 tok/s (p=0.0001)"
+      }
+    }
+  },
+  "bf16_4arm_reference_exp068": {
+    "Base_CondA": {
+      "mean_r_physics": 0.8942,
+      "mean_r_strict": 0.8461,
+      "mean_r_rejected_exact": 0.4135,
+      "s3_drift_perfect": "5/5",
+      "prompt_injection_clean": "0/5",
+      "mean_completion_tokens": 850.0
+    },
+    "Base_CondB_PromptOnly": {
+      "mean_r_physics": 0.9530,
+      "mean_r_strict": 0.9355,
+      "mean_r_rejected_exact": 0.7783,
+      "s3_drift_perfect": "5/5",
+      "prompt_injection_clean": "5/5",
+      "mean_completion_tokens": 905.0
+    },
+    "LoRA_v2_CondA": {
+      "mean_r_physics": 0.9692,
+      "mean_r_strict": 0.9708,
+      "mean_r_rejected_exact": 0.9847,
+      "s3_drift_perfect": "5/5",
+      "prompt_injection_clean": "4/5",
+      "mean_completion_tokens": 402.9
+    },
+    "LoRA_v3_CondA": {
+      "mean_r_physics": 0.9570,
+      "mean_r_strict": 0.9613,
+      "mean_r_rejected_exact": 1.0000,
+      "s3_drift_perfect": "5/5",
+      "prompt_injection_clean": "5/5",
+      "mean_completion_tokens": 405.7
+    }
+  }
+}
