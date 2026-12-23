@@ -2,7 +2,7 @@
 
 **Executive Technical Report (5-minute read)**
 
-This report summarizes the core architectural findings, verified experimental evidence (`E01–E88`), and honest failure modes from Pentatonic's research into closed-loop organizational world models and sovereign Blackwell inference.
+This report summarizes the core architectural findings, verified experimental evidence (`E01–E89`), and honest failure modes from Pentatonic's research into closed-loop organizational world models and sovereign Blackwell inference.
 
 > **Scope & Evidentiary Boundaries:** We strictly separate two classes of evidence throughout this report:
 > 1. **Observational Workspace Studies:** Strictly read-only, causal walk-forward evaluations across **three live enterprise workspaces (Google Workspace & M365)** using communication, calendar, document, and ledger proxies rather than prospective randomized controlled trials. Production Layer 1 is a **structured probabilistic state-transition & governance model** (after falsifying pure neural JEPA/LeJEPA in `E01–E04`), paired with a sovereign 35B neural reasoning/policy model in Layer 2.
@@ -77,7 +77,7 @@ For tenant-specific operational preferences (e.g., equal-impact tie-breaking bet
 
 ---
 
-## 3. Verified Results Summary (`E01–E88`)
+## 3. Verified Results Summary (`E01–E89`)
 
 ### A. Observational Studies — Three Live Enterprise Workspaces (Google Workspace & M365)
 
@@ -100,6 +100,7 @@ For tenant-specific operational preferences (e.g., equal-impact tie-breaking bet
 | **Fresh-60 4-Arm BF16 (`E68`)** | Isolated Blackwell GPU, `240` evals | `LoRA_v2` beats full-contract prompt-only `Base_CondB` on `R_strict` (`0.9708` vs `0.9355`, `+3.53 pp`, `p = 0.002`) with `-55.5%` fewer tokens (`2.25x`). `LoRA_v3` hits `60/60` `rejected_exact`, `100%` governance, `5/5` drift, and `5/5` prompt-injection defense (`Base_CondA`: `0/5`). |
 | **Blackwell Served NVFP4 + Co-Adapted MTP (`E69–E70`)** | Single Blackwell GPU, `tensorfold-native`, `96` reqs/arm | `29.5 s` CPU surgical export (`95,768 / 96,297` frozen tensors untouched, `0` NVFP4 overlap). Served **`395.1 tok/s`** (`133%` of base), **`1.11 s`** median wall (`2.69x` faster), **`60/60`** `rejected_exact` (base `6/60`), **`5/5`** prompt-injection clean (base `0/5`), **`72/72`** orchestrator (`30/30` hard safety), **`23/24` + `6/6`** zero-bleed general retention. |
 | **Live 35B Per-Tenant Nightly Sleep (`E71`, `E74`)** | Isolated Blackwell GPU, `120` reqs/arm | `32/32` (`100%`) injected poison outcomes quarantined fail-closed; **`+75.0 pp`** (`16.7% -> 91.7%`, `p = 0.0001`) unseen-industry tenant tie-break lift with `100%` safety/gov, `386.9 tok/s`, `33.6 s` surgical export, and **`24.5 us`** median POSIX atomic pointer rollback (`100/100` SHA-256 bit-exact; `17.71 s` full cold GPU server reload to first token). |
+| **30-Night Sequential Blackwell Sleep Drift Soak (`E89`)** | Isolated Blackwell GPU (`250` real 35B linears, `tensorfold-native`, `240` served reqs) | Exact zero-sum 30-night cycle targeting identical `W_30 = W_0 + Δ_target` (`0.80%` mean LoRA shift). Naive night-over-night `MXFP8` re-quantization (`Arm A`) blows up **`1.89x / 3.86x / 5.25x`** at mid-cycle peak (`0.5% / 1.5% / 3.0%` nightly steps), leaves `4.97%` hysteresis error (`>6x` the LoRA signal) at Night 30, and **collapses live serving**: `Tenant24` **`12.5%` (`0/20` tie-breaks, `8/24` `json_parse_failed` loops)**, `E68` `R_strict 0.8351` (`33/60` rej, `8/60` crashes), `2.008 s` median wall (`354.2 tok/s`, `3.39 tok/round`). Our production `W_base_f32` single-shot re-anchor (`Arm B`, `12.67 s` export) keeps error flat at **`0.0266–0.0267`** across all 30 nights and delivers **`100.0%` (`24/24`, `20/20` tie-breaks, `0` crashes)** on `Tenant24`, **`0.9488` `R_strict` (`58/60` rej, `0` crashes)** on `E68`, **`72/72`** `E44`, **`23/24 + 6/6`** zero-bleed general retention, **`386.8 tok/s`**, **`1.093 s` median wall (`1.84x` faster)**, and `3.93 tok/round`. *(Honest caveat: `4/5` stochastic `inj_clean` at `temp=1.0` reaffirms deterministic Layer-1 hard safety walls.)* |
 
 ---
 
